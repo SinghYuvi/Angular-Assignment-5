@@ -1,4 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { UserService } from './services/user.service';
+import { CounterService } from './services/counter.service';
 
 @Component({
   selector: 'app-root',
@@ -7,18 +9,16 @@ import { Component, signal } from '@angular/core';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
-  activeUsers = signal(['Max', 'Anna']);
-  inactiveUsers = signal(['Chris', 'Manu']);
+  constructor(
+    private userService: UserService,
+    private counterService: CounterService,
+  ) {}
 
-  onSetToInactive(id: number) {
-    const user = this.activeUsers()[id];
-    this.activeUsers.update((users) => users.filter((_, i) => i !== id));
-    this.inactiveUsers.update((users) => [...users, user]);
+  onSetToInactive(id: number): void {
+    this.userService.setToInactive(id);
   }
 
-  onSetToActive(id: number) {
-    const user = this.inactiveUsers()[id];
-    this.inactiveUsers.update((users) => users.filter((_, i) => i !== id));
-    this.activeUsers.update((users) => [...users, user]);
+  onSetToActive(id: number): void {
+    this.userService.setToActive(id);
   }
 }
