@@ -1,14 +1,8 @@
 <div class="container">
   <div class="row">
     <div class="col-xs-12 col-md-8 col-md-offset-2">
-      <app-active-users
-        [users]="userService.activeUsers()"
-        (userSetToInactive)="onSetToInactive($event)"
-      ></app-active-users>
-      <app-inactive-users
-        [users]="userService.inactiveUsers()"
-        (userSetToActive)="onSetToActive($event)"
-      ></app-inactive-users>
+      <app-active-users></app-active-users>
+      <app-inactive-users></app-inactive-users>
     </div>
 
     <h3>Count (active->inactive) actions: {{ counterService.activeToInactive() }}</h3>

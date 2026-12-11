@@ -5,8 +5,8 @@ import { CounterService } from './counter.service';
   providedIn: 'root',
 })
 export class UserService {
-  readonly activeUsers = signal(['Max', 'Anna']);
-  readonly inactiveUsers = signal(['Chris', 'Manu']);
+  activeUsers = signal(['Max', 'Anna']);
+  inactiveUsers = signal(['Chris', 'Manu']);
 
   constructor(private counterService: CounterService) {}
 

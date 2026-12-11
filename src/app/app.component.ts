@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { UserService } from './services/user.service';
 import { CounterService } from './services/counter.service';
 
 @Component({
@@ -9,16 +8,5 @@ import { CounterService } from './services/counter.service';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
-  constructor(
-    private userService: UserService,
-    private counterService: CounterService,
-  ) {}
-
-  onSetToInactive(id: number): void {
-    this.userService.setToInactive(id);
-  }
-
-  onSetToActive(id: number): void {
-    this.userService.setToActive(id);
-  }
+  constructor(public counterService: CounterService) {}
 }
